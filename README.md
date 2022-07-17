@@ -2,20 +2,6 @@
 
 Rapidly generate boilerplate code for RESTful APIs
 
-## Installation
+## Updates
 
-```bash
-cargo build
-```
-
-## Usage
-
-```bash
-cargo run
-```
-
-## Features
-
-- Template-based code generation
-- Customizable API structures
-- Support for multiple frameworks
+Commit 2
