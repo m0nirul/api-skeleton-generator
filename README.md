@@ -4,4 +4,4 @@ Rapidly generate boilerplate code for RESTful APIs
 
 ## Updates
 
-Commit 2
+Commit 6
