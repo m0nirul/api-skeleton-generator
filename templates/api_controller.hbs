@@ -1,0 +1,1 @@
+use actix_web::{web, HttpResponse, Responder};\n\npub async fn {{name}}_handler(data: web::Data<AppState>) -> impl Responder {\n    HttpResponse::Ok().body("Hello, World!")\n}\n
