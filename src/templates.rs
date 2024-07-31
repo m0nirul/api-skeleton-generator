@@ -1,1 +1,20 @@
-use handlebars::handlebars_helper;\nuse handlebars::Handlebars;\n\nuse std::fs;\n\npub struct TemplateRenderer {\n    handlebars: Handlebars,\n}\n\nimpl TemplateRenderer {\n    pub fn new() -> Self {\n        let mut handlebars = Handlebars::new();\n        handlebars_helper::register_all(&mut handlebars);\n        Self { handlebars }\n    }\n\n    pub fn render(&self, template_name: &str, data: &serde_json::Value) -> Result<String, handlebars::RenderError> {\n        let template = fs::read_to_string(format!("templates/{}.hbs", template_name))?;\n        self.handlebars.render_template(&template, data)\n    }\n}\n
+use handlebars::Handlebars;
+use std::fs;
+use std::io::Result;
+
+pub struct TemplateRenderer {
+    handlebars: Handlebars,
+}
+
+impl TemplateRenderer {
+    pub fn new() -> Self {
+        let mut handlebars = Handlebars::new();
+        handlebars.register_template_string("api_controller", include_str!("../templates/api_controller.hbs"))
+            .unwrap();
+        TemplateRenderer { handlebars }
+    }
+
+    pub fn render(&self, template_name: &str, data: &serde_json::Value) -> Result<String> {
+        self.handlebars.render(template_name, data)
+    }
+}
