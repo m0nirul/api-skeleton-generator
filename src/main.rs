@@ -1,13 +1,10 @@
-use clap::Parser;
-
-#[derive(Parser, Debug)]
-#[command(name = "api-skeleton-generator")]
-#[command(about = "Rapidly generate boilerplate code for RESTful APIs", long_about = None)]
-struct Args {
-    // CLI arguments will be defined here
-}
+use log::info;
+use env_logger;
 
 fn main() {
-    let args = Args::parse();
-    println!("{:?}", args);
+    env_logger::init();
+    info!("Initializing API Skeleton Generator");
+    if let Err(e) = api_skeleton_generator::generate_api() {
+        eprintln!("Error generating API: {}", e);
+    }
 }
