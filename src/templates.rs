@@ -1,16 +1,20 @@
+use handlebars::Handlebars;
 use std::fs;
-use std::io::Error;
-use std::path::Path;
+use std::io::Read;
 
-pub fn load_template(path: &str) -> Result<String, Error> {
-    let template_path = Path::new(path);
-    if template_path.exists() {
-        fs::read_to_string(template_path)
-    } else {
-        Err(Error::new(std::io::ErrorKind::NotFound, "Template not found"))
-    }
+pub struct TemplateRenderer {
+    handlebars: Handlebars,
 }
 
-pub fn save_output(content: &str, path: &str) -> Result<(), Error> {
-    fs::write(path, content)
+impl TemplateRenderer {
+    pub fn new() -> Self {
+        let mut handlebars = Handlebars::new();
+        handlebars.register_template_string("api_controller", include_str!("../templates/api_controller.hbs"))
+            .expect("Error loading template");
+        Self { handlebars }
+    }
+
+    pub fn render(&self, template_name: &str, data: &serde_json::Value) -> Result<String, Box<dyn std::error::Error>> {
+        self.handlebars.render(template_name, data)
+    }
 }

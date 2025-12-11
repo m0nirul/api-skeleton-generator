@@ -1,28 +1,19 @@
-use std::fmt;
+mod templates;
 
-enum ApiError {
-    TemplateNotFound(String),
-    GenerationFailed(String),
+use templates::TemplateRenderer;
+
+pub struct Api {
+    template_renderer: TemplateRenderer,
 }
 
-impl fmt::Display for ApiError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            ApiError::TemplateNotFound(msg) => write!(f, "Template not found: {}", msg),
-            ApiError::GenerationFailed(msg) => write!(f, "Generation failed: {}", msg),
+impl Api {
+    pub fn new() -> Self {
+        Self {
+            template_renderer: TemplateRenderer::new(),
         }
     }
-}
 
-impl fmt::Debug for ApiError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self)
+    pub fn generate(&self, data: &serde_json::Value) -> Result<String, Box<dyn std::error::Error>> {
+        self.template_renderer.render("api_controller", data)
     }
-}
-
-impl std::error::Error for ApiError {}
-
-pub fn generate_api(templates: &str, output: &str) -> Result<(), ApiError> {
-    // Existing implementation
-    Ok(())
 }
